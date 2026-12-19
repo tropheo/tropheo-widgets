@@ -255,6 +255,8 @@ Check out the [examples](./examples) directory for complete implementations:
 
 ## Development
 
+Requires Node.js 18.17 or newer.
+
 ### Setup
 
 ```bash
