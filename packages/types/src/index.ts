@@ -281,12 +281,12 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 /**
  * Sport types
  */
-export type Sport = 'basketball' | 'baseball' | 'softball' | 'soccer';
+export type Sport = 'basketball' | 'baseball' | 'softball' | 'soccer' | 'volleyball';
 
 /**
  * Stats facets by sport
  */
-export type Facet = 'basketball' | 'batting' | 'pitching' | 'fielding' | 'soccer' | 'goalkeeping';
+export type Facet = 'basketball' | 'batting' | 'pitching' | 'fielding' | 'soccer' | 'goalkeeping' | 'volleyball';
 
 /**
  * Scope types for stats aggregation
@@ -311,6 +311,19 @@ export type BasketballSortKey =
   | 'fg2'
   | 'ft'
   | 'to'
+  | 'gamesPlayed';
+
+/**
+ * Sort keys for volleyball
+ */
+export type VolleyballSortKey =
+  | 'k'
+  | 'ast'
+  | 'ace'
+  | 'd'
+  | 'blk'
+  | 'pts'
+  | 'e'
   | 'gamesPlayed';
 
 /**
@@ -392,6 +405,7 @@ export type GoalkeepingSortKey =
  */
 export type SortKey =
   | BasketballSortKey
+  | VolleyballSortKey
   | BattingSortKey
   | PitchingSortKey
   | FieldingSortKey
@@ -417,6 +431,10 @@ export interface StatTotals {
   fg2?: number;
   ft?: number;
   to?: number;
+  // Volleyball
+  k?: number;
+  ace?: number;
+  d?: number;
   // Baseball batting
   ab?: number;
   r?: number;
