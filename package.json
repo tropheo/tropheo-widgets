@@ -11,7 +11,7 @@
         "build:embed": "node build-embed.js",
         "dev": "turbo run dev",
         "lint": "turbo run lint",
-        "test": "npm run build && esbuild packages/embed/dist/index.js --bundle --format=esm --platform=node --outfile=packages/embed/dist/test-bundle.mjs --log-level=error && node --test test/*.test.mjs",
+        "test": "npm run build && node --test test/*.test.mjs",
         "clean": "turbo run clean",
         "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
     },

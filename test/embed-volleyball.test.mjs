@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TropheoEmbed } from '../packages/embed/dist/test-bundle.mjs';
+import { TropheoEmbed } from '../packages/embed/dist/index.js';
 
 const HEADERS_VB = ['PTS', 'K', 'ACE', 'BLK', 'AST', 'D', 'E'];
 
