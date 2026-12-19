@@ -65,6 +65,7 @@ async function run(sport, config, pts = [3, 9, 5]) {
       urls,
       lb: lbUrl ? new URL(lbUrl) : null,
       subtitle: container.subtitle.textContent,
+      shell: container.innerHTML,
       headers,
       names,
       html,
@@ -93,7 +94,8 @@ test('volleyball auto-detect from event.sport', async () => {
 
 test('volleyball has no facet tabs', async () => {
   const r = await run('volleyball', {});
-  assert.equal(r.html.includes('data-facet'), false);
+  assert.equal(r.shell.includes('data-facet'), false);
+  assert.match(r.shell, /data-mode="teams"/);
 });
 
 test('volleyball teams mode', async () => {
