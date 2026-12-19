@@ -367,6 +367,8 @@ export class TropheoEmbed {
         return 'batting';
       case 'soccer':
         return 'soccer';
+      case 'volleyball':
+        return 'volleyball';
       default:
         return 'basketball';
     }
@@ -858,6 +860,7 @@ export class TropheoEmbed {
   private getStatLabel(key: string): string {
     const labels: Record<string, string> = {
       basketball: 'Basketball',
+      volleyball: 'Volleyball',
       batting: 'Batting',
       pitching: 'Pitching',
       fielding: 'Fielding',
@@ -868,6 +871,9 @@ export class TropheoEmbed {
       ast: 'AST',
       stl: 'STL',
       blk: 'BLK',
+      k: 'K',
+      ace: 'ACE',
+      d: 'D',
       fg3: '3PM',
       fg2: '2PM',
       ft: 'FTM',
@@ -926,6 +932,7 @@ export class TropheoEmbed {
   private getDefaultSort(facet: Facet): SortKey {
     switch (facet) {
       case 'basketball':
+      case 'volleyball':
         return 'pts';
       case 'batting':
         return 'h';
@@ -949,6 +956,8 @@ export class TropheoEmbed {
     switch (facet) {
       case 'basketball':
         return ['pts', 'reb', 'ast', 'stl', 'blk', 'fg3', 'to'];
+      case 'volleyball':
+        return ['pts', 'k', 'ace', 'blk', 'ast', 'd', 'e'];
       case 'batting':
         return ['avg', 'h', 'hr', 'rbi', 'bb', 'so', 'ops'];
       case 'pitching':
@@ -1556,7 +1565,7 @@ export class TropheoEmbed {
             return new Date(a.firstDate || 0).getTime() - new Date(b.firstDate || 0).getTime();
           })
           .map(
-            ({ sid, gs, title }) =>
+            ({ gs, title }) =>
               `<div style="margin-bottom:16px;"><h4 style="margin:0 0 6px;font-size:12px;font-weight:700;color:${th.mutedTextColor};text-transform:uppercase;letter-spacing:0.06em;">${title}</h4><div style="display:flex;flex-direction:column;gap:6px;">${gs.map((g) => this._renderGameCard(g, { live: t.live, upcoming: t.upcoming, completed: t.completed, vs: t.vs }, th, baseUrl, lang)).join('')}</div></div>`
           )
           .join('');
